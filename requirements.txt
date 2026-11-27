@@ -1,0 +1,5 @@
+# Pinned so the scheduled job doesn't break on a surprise upgrade.
+yfinance==1.8.0
+pandas==3.1.1
+numpy==2.5.5
+exchange_calendars==4.13.3

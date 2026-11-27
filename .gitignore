@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+.DS_Store
+# local working data (SQLite + raw chain cache); what must persist lives in state/
+/data/
+_site/
+.claude/

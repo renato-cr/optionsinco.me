@@ -1,0 +1,96 @@
+# Updates the screener data and publishes the site to GitHub Pages.
+#
+# GitHub cron is UTC-only and often starts late, so this ticks every 15 minutes across the whole possible
+# window (13:00–22:59 UTC covers 9:35 ET in summer through the 1.5h grace after a 4pm close in winter).
+# backend/build_site.py decides on each tick whether an update is due, using the NYSE calendar:
+# trading days only, 9:35 ET then every 2 hours while open, early closes respected, DST handled.
+# Ticks with nothing due exit in seconds. A failed or partial update is retried on the next tick.
+name: Update data and deploy
+
+on:
+  schedule:
+    - cron: "*/15 13-22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Update the data now, even outside the schedule"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["frontend/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# One run at a time; a tick that arrives during a long update waits instead of racing it.
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      deploy: ${{ steps.commit.outputs.changed == 'true' || github.event_name != 'schedule' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        if: github.event_name != 'push'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        if: github.event_name != 'push'
+        run: pip install -r requirements.txt
+
+      - name: Update data (only when an update is due)
+        if: github.event_name != 'push'
+        run: python backend/build_site.py ${{ inputs.force && '--force' || '' }}
+
+      - name: Commit data
+        id: commit
+        if: github.event_name != 'push'
+        run: |
+          git add frontend/data state
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Data update $(TZ=America/New_York date '+%a %Y-%m-%d %H:%M ET')"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main   # includes the data commit just pushed
+
+      - name: Assemble site
+        run: |
+          mkdir _site && cp -R frontend/. _site/
+          # Version the CSS/JS URLs so browsers pick up new code right away.
+          v=$(git rev-parse --short HEAD)
+          sed -i "s/styles.css\"/styles.css?v=$v\"/; s/app.js\"/app.js?v=$v\"/" _site/index.html
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - id: pages
+        uses: actions/deploy-pages@v4
