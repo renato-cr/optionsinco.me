@@ -122,7 +122,7 @@
         <div class="search">
           <div class="search-box" id="search-box">
             ${state.chips.map((c) => `<span class="chip">${esc(c)}<button data-remove="${esc(c)}" aria-label="Remove ${esc(c)}">×</button></span>`).join("")}
-            <input id="search" placeholder="${state.chips.length ? "Add another…" : "Filter by ticker or company — select several"}" autocomplete="off" value="${esc(state.query)}" />
+            <input id="search" type="search" enterkeyhint="search" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="${state.chips.length ? "Add another…" : (matchMedia("(max-width: 720px)").matches ? "Search ticker or company" : "Filter by ticker or company — select several")}" autocomplete="off" value="${esc(state.query)}" />
           </div>
           <div class="suggest" id="suggest" hidden></div>
         </div>
@@ -308,7 +308,7 @@
         <div class="seg" id="color-filter">
           ${["all", "green", "yellow", "red"].map((c) => `<button data-c="${c}" class="${state.colorFilter === c ? "on" : ""}">${c === "all" ? `All <span class="faint">${dated.length}</span>` : `<i class="lamp ${c}"></i>${counts[c]}`}</button>`).join("")}
         </div>
-        <label class="acct">Account size <input id="acct" type="number" min="0" step="1000" value="${state.account}" /></label>
+        <label class="acct">Account size <input id="acct" type="number" inputmode="numeric" min="0" step="1000" value="${state.account}" /></label>
       </div>
       ${Object.keys(groups).length ? Object.entries(groups).map(([exp, list]) => {
         const afterEarn = afterEarnings(exp);
