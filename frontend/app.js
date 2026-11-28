@@ -132,7 +132,7 @@
           <span><i class="lamp red"></i>Don't sell (under 55)</span>
         </div>
       </div>
-      <p class="hint">Click a column header to sort by that strategy, and click any light to see its trades. <span class="faint">* IV Score is estimated until enough daily IV history builds up.</span></p>
+      <p class="hint">${matchMedia("(hover: none)").matches ? "Tap a column header to sort by that strategy, and tap any light to see its trades." : "Click a column header to sort by that strategy, and click any light to see its trades."} <span class="faint">* IV Score is estimated until enough daily IV history builds up.</span></p>
       <div class="table-wrap"><table class="grid">
         <thead><tr>
           ${th("symbol", "Symbol")}
@@ -183,7 +183,11 @@
       const key = el.dataset.sort;
       state.sort = state.sort.key === key ? { key, dir: -state.sort.dir } : { key, dir: 1 };
       save("sort", state.sort);
+      // Re-rendering rebuilds the table; keep its sideways scroll so the tapped column stays in view (rows start at the top).
+      const left = view.querySelector(".table-wrap")?.scrollLeft || 0;
       renderGrid();
+      const fresh = view.querySelector(".table-wrap");
+      if (fresh) fresh.scrollLeft = left;
     });
     const input = document.getElementById("search");
     const box = document.getElementById("search-box");
