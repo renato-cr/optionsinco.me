@@ -1,14 +1,14 @@
 {
  "AAPL": {
-  "fetched_at": "2026-12-16T22:08:20+00:00",
+  "fetched_at": "2026-12-17T18:16:13+00:00",
   "payload": {
    "beta": 1.071,
    "dividend_per_share": 0.27,
-   "dividend_yield": 0.32,
+   "dividend_yield": 0.33,
    "earnings_date": "2027-01-28",
    "ex_dividend_date": "2026-11-12",
    "industry": "Consumer Electronics",
-   "market_cap": 4745774759936,
+   "market_cap": 4791841325056,
    "name": "Apple Inc.",
    "profit_margin": 0.27604,
    "recommendation_mean": 2.15909,
@@ -18,15 +18,15 @@
   }
  },
  "AMGN": {
-  "fetched_at": "2026-12-16T22:08:24+00:00",
+  "fetched_at": "2026-12-17T18:16:18+00:00",
   "payload": {
    "beta": 0.417,
    "dividend_per_share": 2.52,
-   "dividend_yield": 2.22,
+   "dividend_yield": 2.26,
    "earnings_date": "2027-02-02",
    "ex_dividend_date": "2027-02-12",
    "industry": "Drug Manufacturers - General",
-   "market_cap": 252556984320,
+   "market_cap": 255093866496,
    "name": "Amgen Inc.",
    "profit_margin": 0.24139999,
    "recommendation_mean": 2.6,
@@ -36,7 +36,7 @@
   }
  },
  "AMZN": {
-  "fetched_at": "2026-12-16T22:08:29+00:00",
+  "fetched_at": "2026-12-17T18:16:22+00:00",
   "payload": {
    "beta": 1.46,
    "dividend_per_share": null,
@@ -44,7 +44,7 @@
    "earnings_date": "2027-02-04",
    "ex_dividend_date": null,
    "industry": "Internet Retail",
-   "market_cap": 2706420269056,
+   "market_cap": 2809037062144,
    "name": "Amazon.com, Inc.",
    "profit_margin": 0.16900998,
    "recommendation_mean": 1.31746,
@@ -54,15 +54,15 @@
   }
  },
  "AXP": {
-  "fetched_at": "2026-12-16T22:08:33+00:00",
+  "fetched_at": "2026-12-17T18:16:27+00:00",
   "payload": {
    "beta": 1.072,
    "dividend_per_share": 0.95,
-   "dividend_yield": 1.27,
+   "dividend_yield": 1.31,
    "earnings_date": "2027-01-29",
    "ex_dividend_date": "2027-01-08",
    "industry": "Credit Services",
-   "market_cap": 193836466176,
+   "market_cap": 200642576384,
    "name": "American Express Company",
    "profit_margin": 0.16823,
    "recommendation_mean": 2.13793,
@@ -72,7 +72,7 @@
   }
  },
  "BA": {
-  "fetched_at": "2026-12-16T22:08:38+00:00",
+  "fetched_at": "2026-12-17T18:16:32+00:00",
   "payload": {
    "beta": 1.315,
    "dividend_per_share": 2.055,
@@ -80,7 +80,7 @@
    "earnings_date": "2027-01-26",
    "ex_dividend_date": "2020-02-13",
    "industry": "Aerospace & Defense",
-   "market_cap": 119279566848,
+   "market_cap": 121506349056,
    "name": "Boeing Company (The)",
    "profit_margin": 0.08066,
    "recommendation_mean": 1.39286,
@@ -90,33 +90,33 @@
   }
  },
  "CAT": {
-  "fetched_at": "2026-12-16T22:08:42+00:00",
+  "fetched_at": "2026-12-17T18:16:37+00:00",
   "payload": {
    "beta": 1.654,
    "dividend_per_share": 1.63,
-   "dividend_yield": 1.23,
+   "dividend_yield": 1.2,
    "earnings_date": "2027-02-02",
-   "ex_dividend_date": "2026-10-26",
+   "ex_dividend_date": "2027-01-22",
    "industry": "Farm & Heavy Construction Machinery",
-   "market_cap": 249219514368,
+   "market_cap": 259371302912,
    "name": "Caterpillar, Inc.",
    "profit_margin": 0.15212,
-   "recommendation_mean": 1.96552,
+   "recommendation_mean": 1.93103,
    "revenue_growth": 0.173,
    "roe": 0.56135,
    "sector": "Industrials"
   }
  },
  "CRM": {
-  "fetched_at": "2026-12-16T22:08:47+00:00",
+  "fetched_at": "2026-12-17T18:16:42+00:00",
   "payload": {
    "beta": 1.271,
    "dividend_per_share": 0.44,
-   "dividend_yield": 1.07,
+   "dividend_yield": 1.12,
    "earnings_date": "2027-02-24",
    "ex_dividend_date": "2026-12-17",
    "industry": "Software - Application",
-   "market_cap": 124788924416,
+   "market_cap": 125990879232,
    "name": "Salesforce, Inc.",
    "profit_margin": 0.21209998,
    "recommendation_mean": 1.65455,
@@ -126,15 +126,15 @@
   }
  },
  "CSCO": {
-  "fetched_at": "2026-12-16T22:08:51+00:00",
+  "fetched_at": "2026-12-17T18:16:47+00:00",
   "payload": {
    "beta": 1.014,
    "dividend_per_share": 0.42,
-   "dividend_yield": 1.41,
+   "dividend_yield": 1.4,
    "earnings_date": "2027-02-10",
    "ex_dividend_date": "2027-01-04",
    "industry": "Communication Equipment",
-   "market_cap": 473685164032,
+   "market_cap": 491603558400,
    "name": "Cisco Systems, Inc.",
    "profit_margin": 0.22341,
    "recommendation_mean": 1.82143,
@@ -144,15 +144,15 @@
   }
  },
  "CVX": {
-  "fetched_at": "2026-12-16T22:08:56+00:00",
+  "fetched_at": "2026-12-17T18:16:51+00:00",
   "payload": {
    "beta": 0.486,
    "dividend_per_share": 1.78,
-   "dividend_yield": 3.62,
+   "dividend_yield": 3.69,
    "earnings_date": "2027-01-29",
    "ex_dividend_date": "2026-11-18",
    "industry": "Oil & Gas Integrated",
-   "market_cap": 376221204480,
+   "market_cap": 383684739072,
    "name": "Chevron Corporation",
    "profit_margin": 0.11873999,
    "recommendation_mean": 1.66667,
@@ -162,15 +162,15 @@
   }
  },
  "DIS": {
-  "fetched_at": "2026-12-16T22:09:00+00:00",
+  "fetched_at": "2026-12-17T18:16:56+00:00",
   "payload": {
    "beta": 1.353,
-   "dividend_per_share": 0.75,
-   "dividend_yield": 1.51,
+   "dividend_per_share": 1.0,
+   "dividend_yield": 1.58,
    "earnings_date": "2027-02-01",
-   "ex_dividend_date": "2026-12-16",
+   "ex_dividend_date": "2027-06-11",
    "industry": "Entertainment",
-   "market_cap": 215621664768,
+   "market_cap": 215792467968,
    "name": "Walt Disney Company (The)",
    "profit_margin": 0.09672,
    "recommendation_mean": 1.57576,
@@ -180,7 +180,7 @@
   }
  },
  "GOOGL": {
-  "fetched_at": "2026-12-16T22:09:05+00:00",
+  "fetched_at": "2026-12-17T18:17:01+00:00",
   "payload": {
    "beta": 1.197,
    "dividend_per_share": 0.22,
@@ -188,7 +188,7 @@
    "earnings_date": "2027-02-03",
    "ex_dividend_date": "2026-12-07",
    "industry": "Internet Content & Information",
-   "market_cap": 3270203932672,
+   "market_cap": 3423018156032,
    "name": "Alphabet Inc.",
    "profit_margin": 0.50031,
    "recommendation_mean": 1.40984,
@@ -198,15 +198,15 @@
   }
  },
  "GS": {
-  "fetched_at": "2026-12-16T22:09:09+00:00",
+  "fetched_at": "2026-12-17T18:17:05+00:00",
   "payload": {
    "beta": 1.285,
    "dividend_per_share": 5.0,
-   "dividend_yield": 2.57,
+   "dividend_yield": 2.52,
    "earnings_date": "2027-01-19",
    "ex_dividend_date": "2026-12-02",
    "industry": "Capital Markets",
-   "market_cap": 228711333888,
+   "market_cap": 235702976512,
    "name": "Goldman Sachs Group, Inc. (The)",
    "profit_margin": 0.31208,
    "recommendation_mean": 2.34615,
@@ -216,15 +216,15 @@
   }
  },
  "HD": {
-  "fetched_at": "2026-12-16T22:09:14+00:00",
+  "fetched_at": "2026-12-17T18:17:10+00:00",
   "payload": {
    "beta": 0.907,
    "dividend_per_share": 2.33,
-   "dividend_yield": 2.74,
+   "dividend_yield": 2.84,
    "earnings_date": "2027-02-23",
    "ex_dividend_date": "2026-12-03",
    "industry": "Home Improvement Retail",
-   "market_cap": 327834370048,
+   "market_cap": 327485128704,
    "name": "Home Depot, Inc. (The)",
    "profit_margin": 0.08375,
    "recommendation_mean": 1.88889,
@@ -234,15 +234,15 @@
   }
  },
  "HON": {
-  "fetched_at": "2026-12-16T22:09:18+00:00",
+  "fetched_at": "2026-12-17T18:17:15+00:00",
   "payload": {
    "beta": 0.849,
    "dividend_per_share": 0.7,
-   "dividend_yield": 1.25,
+   "dividend_yield": 1.3,
    "earnings_date": "2027-01-28",
    "ex_dividend_date": "2026-11-13",
    "industry": "Conglomerates",
-   "market_cap": 68530401280,
+   "market_cap": 69895045120,
    "name": "Honeywell International Inc.",
    "profit_margin": 0.18684,
    "recommendation_mean": 2.08333,
@@ -252,15 +252,15 @@
   }
  },
  "IBM": {
-  "fetched_at": "2026-12-16T22:09:23+00:00",
+  "fetched_at": "2026-12-17T18:17:20+00:00",
   "payload": {
    "beta": 0.777,
    "dividend_per_share": 1.69,
-   "dividend_yield": 2.5,
+   "dividend_yield": 2.52,
    "earnings_date": "2027-01-27",
    "ex_dividend_date": "2026-11-10",
    "industry": "Information Technology Services",
-   "market_cap": 253074997248,
+   "market_cap": 254823481344,
    "name": "International Business Machines",
    "profit_margin": 0.15989,
    "recommendation_mean": 2.23077,
@@ -270,15 +270,15 @@
   }
  },
  "JNJ": {
-  "fetched_at": "2026-12-16T22:09:27+00:00",
+  "fetched_at": "2026-12-17T18:17:25+00:00",
   "payload": {
    "beta": 0.204,
    "dividend_per_share": 1.34,
-   "dividend_yield": 2.07,
+   "dividend_yield": 2.11,
    "earnings_date": "2027-01-26",
    "ex_dividend_date": "2026-11-24",
    "industry": "Drug Manufacturers - General",
-   "market_cap": 610253144064,
+   "market_cap": 607171837952,
    "name": "Johnson & Johnson",
    "profit_margin": 0.16203,
    "recommendation_mean": 1.95652,
@@ -288,15 +288,15 @@
   }
  },
  "JPM": {
-  "fetched_at": "2026-12-16T22:09:32+00:00",
+  "fetched_at": "2026-12-17T18:17:29+00:00",
   "payload": {
    "beta": 1.026,
    "dividend_per_share": 1.65,
-   "dividend_yield": 2.24,
+   "dividend_yield": 2.26,
    "earnings_date": "2027-01-14",
    "ex_dividend_date": "2027-01-06",
    "industry": "Banks - Diversified",
-   "market_cap": 775464615936,
+   "market_cap": 799497846784,
    "name": "JP Morgan Chase & Co.",
    "profit_margin": 0.34592,
    "recommendation_mean": 2.0,
@@ -306,15 +306,15 @@
   }
  },
  "KO": {
-  "fetched_at": "2026-12-16T22:09:36+00:00",
+  "fetched_at": "2026-12-17T18:17:34+00:00",
   "payload": {
    "beta": 0.262,
    "dividend_per_share": 0.53,
-   "dividend_yield": 2.27,
+   "dividend_yield": 2.28,
    "earnings_date": "2027-02-09",
    "ex_dividend_date": "2026-12-01",
    "industry": "Beverages - Non-Alcoholic",
-   "market_cap": 400679174144,
+   "market_cap": 399238037504,
    "name": "Coca-Cola Company (The)",
    "profit_margin": 0.28654,
    "recommendation_mean": 1.76923,
@@ -324,15 +324,15 @@
   }
  },
  "MCD": {
-  "fetched_at": "2026-12-16T22:09:41+00:00",
+  "fetched_at": "2026-12-17T18:17:39+00:00",
   "payload": {
    "beta": 0.399,
    "dividend_per_share": 1.93,
-   "dividend_yield": 2.69,
+   "dividend_yield": 2.77,
    "earnings_date": "2027-02-11",
    "ex_dividend_date": "2026-12-01",
    "industry": "Restaurants",
-   "market_cap": 196913954816,
+   "market_cap": 196673978368,
    "name": "McDonald's Corporation",
    "profit_margin": 0.32377,
    "recommendation_mean": 2.14706,
@@ -342,15 +342,15 @@
   }
  },
  "MMM": {
-  "fetched_at": "2026-12-16T22:09:45+00:00",
+  "fetched_at": "2026-12-17T18:17:44+00:00",
   "payload": {
    "beta": 1.021,
    "dividend_per_share": 0.78,
-   "dividend_yield": 1.72,
+   "dividend_yield": 1.75,
    "earnings_date": "2027-01-19",
    "ex_dividend_date": "2026-11-13",
    "industry": "Conglomerates",
-   "market_cap": 92313731072,
+   "market_cap": 93409206272,
    "name": "3M Company",
    "profit_margin": 0.14006,
    "recommendation_mean": 2.31579,
@@ -360,15 +360,15 @@
   }
  },
  "MRK": {
-  "fetched_at": "2026-12-16T22:09:50+00:00",
+  "fetched_at": "2026-12-17T18:17:48+00:00",
   "payload": {
    "beta": 0.14,
    "dividend_per_share": 0.88,
-   "dividend_yield": 2.53,
+   "dividend_yield": 2.62,
    "earnings_date": "2027-02-02",
    "ex_dividend_date": "2026-12-15",
    "industry": "Drug Manufacturers - General",
-   "market_cap": 331008540672,
+   "market_cap": 340672315392,
    "name": "Merck & Company, Inc.",
    "profit_margin": 0.03641,
    "recommendation_mean": 1.82143,
@@ -378,15 +378,15 @@
   }
  },
  "MSFT": {
-  "fetched_at": "2026-12-16T22:09:54+00:00",
+  "fetched_at": "2026-12-17T18:17:53+00:00",
   "payload": {
    "beta": 1.057,
    "dividend_per_share": 0.98,
-   "dividend_yield": 0.92,
+   "dividend_yield": 0.93,
    "earnings_date": "2027-01-27",
    "ex_dividend_date": "2027-02-18",
    "industry": "Software - Infrastructure",
-   "market_cap": 3136007700480,
+   "market_cap": 3276733939712,
    "name": "Microsoft Corporation",
    "profit_margin": 0.41169998,
    "recommendation_mean": 1.34483,
@@ -396,15 +396,15 @@
   }
  },
  "NKE": {
-  "fetched_at": "2026-12-16T22:09:59+00:00",
+  "fetched_at": "2026-12-17T18:17:58+00:00",
   "payload": {
    "beta": 1.031,
    "dividend_per_share": 0.41,
-   "dividend_yield": 4.75,
+   "dividend_yield": 4.88,
    "earnings_date": "2026-12-17",
    "ex_dividend_date": "2026-12-01",
    "industry": "Footwear & Accessories",
-   "market_cap": 49891524608,
+   "market_cap": 50537635840,
    "name": "Nike, Inc.",
    "profit_margin": 0.0674,
    "recommendation_mean": 2.93182,
@@ -414,7 +414,7 @@
   }
  },
  "NVDA": {
-  "fetched_at": "2026-12-16T22:10:03+00:00",
+  "fetched_at": "2026-12-17T18:18:02+00:00",
   "payload": {
    "beta": 2.318,
    "dividend_per_share": 0.25,
@@ -422,7 +422,7 @@
    "earnings_date": "2027-02-24",
    "ex_dividend_date": "2026-12-02",
    "industry": "Semiconductors",
-   "market_cap": 2958719975424,
+   "market_cap": 3296040058880,
    "name": "NVIDIA Corporation",
    "profit_margin": 0.62535,
    "recommendation_mean": 1.66154,
@@ -432,7 +432,7 @@
   }
  },
  "PG": {
-  "fetched_at": "2026-12-16T22:10:07+00:00",
+  "fetched_at": "2026-12-17T18:18:07+00:00",
   "payload": {
    "beta": 0.334,
    "dividend_per_share": 1.089,
@@ -440,7 +440,7 @@
    "earnings_date": "2027-01-22",
    "ex_dividend_date": "2026-10-23",
    "industry": "Household & Personal Products",
-   "market_cap": 400466542592,
+   "market_cap": 398044463104,
    "name": "Procter & Gamble Company (The)",
    "profit_margin": 0.18229,
    "recommendation_mean": 2.0,
@@ -450,15 +450,15 @@
   }
  },
  "SHW": {
-  "fetched_at": "2026-12-16T22:10:12+00:00",
+  "fetched_at": "2026-12-17T18:18:11+00:00",
   "payload": {
    "beta": 1.013,
    "dividend_per_share": 0.8,
-   "dividend_yield": 0.93,
+   "dividend_yield": 0.96,
    "earnings_date": "2027-01-26",
    "ex_dividend_date": "2026-11-13",
    "industry": "Specialty Chemicals",
-   "market_cap": 80919928832,
+   "market_cap": 80884891648,
    "name": "Sherwin-Williams Company (The)",
    "profit_margin": 0.10742,
    "recommendation_mean": 2.13793,
@@ -468,15 +468,15 @@
   }
  },
  "TRV": {
-  "fetched_at": "2026-12-16T22:10:14+00:00",
+  "fetched_at": "2026-12-17T18:18:14+00:00",
   "payload": {
    "beta": 0.392,
    "dividend_per_share": 1.25,
-   "dividend_yield": 1.33,
+   "dividend_yield": 1.34,
    "earnings_date": "2027-01-21",
    "ex_dividend_date": "2026-12-10",
    "industry": "Insurance - Property & Casualty",
-   "market_cap": 76233891840,
+   "market_cap": 76879470592,
    "name": "The Travelers Companies, Inc.",
    "profit_margin": 0.17031999,
    "recommendation_mean": 3.03448,
@@ -486,15 +486,15 @@
   }
  },
  "UNH": {
-  "fetched_at": "2026-12-16T22:10:17+00:00",
+  "fetched_at": "2026-12-17T18:18:16+00:00",
   "payload": {
    "beta": 0.557,
    "dividend_per_share": 2.32,
-   "dividend_yield": 2.73,
+   "dividend_yield": 2.74,
    "earnings_date": "2027-01-12",
    "ex_dividend_date": "2026-12-07",
    "industry": "Healthcare Plans",
-   "market_cap": 303644147712,
+   "market_cap": 310400155648,
    "name": "UnitedHealth Group Incorporated",
    "profit_margin": 0.03529,
    "recommendation_mean": 1.51852,
@@ -504,15 +504,15 @@
   }
  },
  "V": {
-  "fetched_at": "2026-12-16T22:10:21+00:00",
+  "fetched_at": "2026-12-17T18:18:21+00:00",
   "payload": {
    "beta": 0.768,
    "dividend_per_share": 0.78,
-   "dividend_yield": 0.73,
+   "dividend_yield": 0.74,
    "earnings_date": "2027-01-26",
    "ex_dividend_date": "2026-11-10",
    "industry": "Credit Services",
-   "market_cap": 781066764288,
+   "market_cap": 787913441280,
    "name": "Visa Inc.",
    "profit_margin": 0.51203996,
    "recommendation_mean": 1.47619,
@@ -522,15 +522,15 @@
   }
  },
  "WMT": {
-  "fetched_at": "2026-12-16T22:10:26+00:00",
+  "fetched_at": "2026-12-17T18:18:26+00:00",
   "payload": {
    "beta": 0.508,
    "dividend_per_share": 0.248,
-   "dividend_yield": 0.81,
+   "dividend_yield": 0.83,
    "earnings_date": "2027-02-18",
    "ex_dividend_date": "2026-12-11",
    "industry": "Discount Stores",
-   "market_cap": 945702895616,
+   "market_cap": 945979981824,
    "name": "Walmart Inc.",
    "profit_margin": 0.02802,
    "recommendation_mean": 1.54545,
