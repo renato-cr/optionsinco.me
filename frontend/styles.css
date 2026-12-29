@@ -284,7 +284,7 @@ details[open] > summary::before { content: "−"; }
 @media (max-width: 720px) {
   .topbar { padding: 10px 16px 8px; gap: 6px 12px; height: auto; flex-wrap: wrap; }
   .brand { margin-right: auto; }
-  .status { order: 3; flex-basis: 100%; margin-left: 0; text-align: left; font-size: 11.5px; }
+  .status { order: 3; flex-basis: 100%; margin-left: 0; text-align: left; font-size: 11px; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -16px; margin-right: -16px; padding: 0 16px; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: none; padding: 10px 12px; }
