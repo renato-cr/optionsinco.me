@@ -1,0 +1,72 @@
+# Starts the data updates on time.
+#
+# GitHub's own cron proved unreliable (some days it fired once, after the close), so this workflow keeps itself
+# going: each run checks whether an update is due, starts it if so, then queues its own next run. The next run is
+# held by the wait timer of a "wait-N" environment (Settings > Environments), which uses no runner while waiting.
+# The cron below is only a safety net: it restarts the chain if it ever breaks, and otherwise does nothing.
+name: Ticker
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      wait:
+        description: "Wait first (leave as wait-0 to start now)"
+        type: choice
+        options: [wait-0, wait-5, wait-15, wait-60, wait-240, wait-720]
+        default: wait-0
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ inputs.wait || 'wait-0' }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # Only one chain may live: a cron run yields to any chain run, a chain run yields to a newer one.
+      - name: Is another chain active?
+        id: chain
+        run: |
+          active=$(gh api "repos/$GH_REPO/actions/workflows/ticker.yml/runs?event=workflow_dispatch&per_page=30" \
+            --jq "[.workflow_runs[] | select(.status != \"completed\" and .id != $GITHUB_RUN_ID) | .id]")
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            n=$(jq length <<< "$active")
+          else
+            n=$(jq "[.[] | select(. > $GITHUB_RUN_ID)] | length" <<< "$active")
+          fi
+          echo "other chain runs: $n"
+          if [ "$n" -gt 0 ]; then echo "go=false" >> "$GITHUB_OUTPUT"; else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v5
+        if: steps.chain.outputs.go == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        if: steps.chain.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Decide
+        id: plan
+        if: steps.chain.outputs.go == 'true'
+        run: |
+          pip install -q -r requirements.txt
+          python backend/ticker.py
+
+      - name: Start the data update
+        if: steps.plan.outputs.due == 'true'
+        run: gh workflow run update-data.yml --ref main
+
+      # Runs even if a step above failed, so a hiccup never ends the chain.
+      - name: Queue the next look
+        if: ${{ !cancelled() && steps.chain.outputs.go == 'true' }}
+        run: gh workflow run ticker.yml --ref main -f wait=${{ steps.plan.outputs.wait || 'wait-60' }}

@@ -1,15 +1,14 @@
 # Updates the screener data and publishes the site to GitHub Pages.
 #
-# GitHub cron is UTC-only and often starts late, so this ticks every 15 minutes across the whole possible
-# window (13:00–22:59 UTC covers 9:35 ET in summer through the 1.5h grace after a 4pm close in winter).
-# backend/build_site.py decides on each tick whether an update is due, using the NYSE calendar:
+# Started on time by ticker.yml; the cron here is only a backup, since GitHub often delays or drops it.
+# backend/build_site.py decides on each run whether an update is due, using the NYSE calendar:
 # trading days only, 9:35 ET then every 2 hours while open, early closes respected, DST handled.
-# Ticks with nothing due exit in seconds. A failed or partial update is retried on the next tick.
+# Runs with nothing due exit in seconds. A failed or partial update is retried by the ticker 15 minutes later.
 name: Update data and deploy
 
 on:
   schedule:
-    - cron: "*/15 13-22 * * 1-5"
+    - cron: "11,41 13-22 * * 1-5"
   workflow_dispatch:
     inputs:
       force:
@@ -74,7 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.try1.outputs.page_url || steps.try2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -92,5 +91,14 @@ jobs:
         with:
           path: _site
 
-      - id: pages
+      # GitHub Pages sometimes fails for a moment; try twice before giving up.
+      - id: try1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - if: steps.try1.outcome == 'failure'
+        run: sleep 60
+
+      - id: try2
+        if: steps.try1.outcome == 'failure'
         uses: actions/deploy-pages@v4

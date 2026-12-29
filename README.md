@@ -14,9 +14,11 @@ pulls option chains from Yahoo Finance, scores them, commits the results to `fro
 
 - **When:** NYSE trading days only, at 9:35 ET (open + 5 min) and then every 2 hours while the market is open:
   9:35, 11:35, 13:35, 15:35 ET. On 1 pm early-close days: 9:35 and 11:35. Holidays are skipped.
-- **How:** the job ticks every 15 minutes on weekdays. [backend/build_site.py](backend/build_site.py) checks the
+- **How:** [ticker.yml](.github/workflows/ticker.yml) starts each update on time. GitHub's cron is too unreliable for
+  this, so the ticker queues its own next run, held by the wait timer of a `wait-N` environment (no runner used while
+  waiting). An hourly cron restarts it if it ever stops. [backend/build_site.py](backend/build_site.py) checks the
   NYSE calendar (holidays, early closes, daylight saving) and only works when an update is due and not yet done.
-  A late, failed or partial run (< 80% of tickers) is retried on the next tick. Tickers that fail keep their previous data.
+  A failed or partial run (< 80% of tickers) is retried 15 minutes later. Tickers that fail keep their previous data.
 - **IV history:** each update records ATM IV in `state/iv_history.csv` (committed), so the IV Score becomes a
   true percentile after 60 days of history. `state/metadata.json` caches earnings/dividend dates (~daily).
 - **Manual update:** Actions → "Update data and deploy" → Run workflow (tick "force" to update outside the schedule).
