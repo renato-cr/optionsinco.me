@@ -36,7 +36,7 @@ from app import config, engine, store, universe  # noqa: E402
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("build")
 ET = ZoneInfo(config.SCHEDULE_TZ)
-UNIVERSE = "dow"
+UNIVERSE = "main"
 SUMMARY = config.SITE_DATA_DIR / "summary.json"
 TICKER_DIR = config.SITE_DATA_DIR / "t"
 IV_CSV = config.STATE_DIR / "iv_history.csv"

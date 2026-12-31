@@ -156,7 +156,7 @@ def _run(universe_name, kind, work, symbols=None):
         _running.release()
 
 
-def refresh(universe_name: str = "dow", symbols=None) -> dict:
+def refresh(universe_name: str = "main", symbols=None) -> dict:
     """Pull fresh data from Yahoo and score it."""
     def work(sym, ctx):
         if "rf" not in ctx:
@@ -165,7 +165,7 @@ def refresh(universe_name: str = "dow", symbols=None) -> dict:
     return _run(universe_name, "refresh", work, symbols)
 
 
-def rescore(universe_name: str = "dow", symbols=None) -> dict:
+def rescore(universe_name: str = "main", symbols=None) -> dict:
     """Re-score the last cached fetch (no network). Tickers without a cache are left as they are."""
     def work(sym, ctx):
         raw = load_raw(sym)

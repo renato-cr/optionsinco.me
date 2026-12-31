@@ -171,7 +171,7 @@
         <td><a href="#/t/${esc(r.symbol)}/cc"><span class="sym">${esc(r.symbol)}</span><span class="coname">${esc(cleanName(r.name))}</span></a></td>
         ${lights}
         <td class="gap"><span class="num">${usd(r.spot)}</span> <span class="num ${ch >= 0 ? "up" : "down"}">${signed(ch)}</span></td>
-        <td><span class="trend ${r.trend}">${esc(r.trend)}</span></td>
+        <td><span class="trend ${r.trend}"${r.trend === "new" ? ' title="Recently listed: too little price history for a trend"' : ""}>${esc(r.trend)}</span></td>
         <td class="num" title="${esc(r.iv_method)}">${r.iv_score ?? "—"}${isEst(r.iv_method) ? '<span class="faint">*</span>' : ""} <span class="faint">· IV ${pct(r.atm_iv, 0)}</span></td>
         <td>${earn}</td>
       </tr>`;
@@ -284,7 +284,7 @@
           ${fact("Price", `${usd(t.spot)} <span class="${t.change_pct >= 0 ? "up" : "down"}">${signed(t.change_pct)}</span>`)}
           ${fact("ATM IV", pct(t.atm_iv, 0))}
           ${fact("IV Score", `${t.iv_score ?? "—"}${isEst(t.iv_method) ? ' <span class="faint">est.</span>' : ""}`, t.iv_method)}
-          ${fact("Trend", esc(tech.trend), `50-day SMA ${usd(tech.sma50)} · 200-day SMA ${usd(tech.sma200)}`)}
+          ${fact("Trend", esc(tech.trend), tech.trend === "new" ? `Recently listed: only ${tech.days} days of price history` : `50-day SMA ${usd(tech.sma50)} · 200-day SMA ${usd(tech.sma200)}`)}
           ${fact("RSI (14)", num(tech.rsi, 0))}
           ${fact("Next earnings", t.earnings_date && ed >= 0 ? `${esc(fmtDate(t.earnings_date))} <span class="faint">· ${ed}d</span>` : "—")}
           ${fact("Ex-dividend", t.ex_dividend_date && daysUntil(t.ex_dividend_date) >= 0 ? esc(fmtDate(t.ex_dividend_date)) : "—")}

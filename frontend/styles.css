@@ -75,10 +75,6 @@ a { color: inherit; text-decoration: none; }
 .wordmark { display: inline-flex; align-items: baseline; font: 600 19px/1 var(--sans); letter-spacing: -.02em; color: var(--text); white-space: nowrap; }
 .wordmark .wm-light { font-weight: 400; color: var(--muted); }
 .wordmark .wm-dot { width: .3em; height: .3em; border-radius: 50%; background: var(--green); display: inline-block; margin: 0 .06em; }
-.universe {
-  font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
-  padding-left: 12px; border-left: 1px solid var(--border-strong); line-height: 14px; white-space: nowrap;
-}
 .status { margin-left: auto; color: var(--muted); font-size: 12.5px; text-align: right; }
 .status .bar { display: inline-block; width: 110px; height: 3px; border-radius: 2px; background: var(--border); vertical-align: middle; margin-left: 10px; overflow: hidden; }
 .status .bar i { display: block; height: 100%; background: var(--text); transition: width .3s; }

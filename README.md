@@ -1,6 +1,6 @@
 # OptionsInco.me — options income screener
 
-Screens Dow 30 option chains for five income strategies (covered call, cash-secured put, bull put spread,
+Screens the option chains of a handpicked list of stocks for five income strategies (covered call, cash-secured put, bull put spread,
 bear call spread, iron condor). Each stock × strategy gets a green / yellow / red light; clicking a light shows
 scored trade cards (0–100) grouped by expiration.
 
@@ -22,6 +22,10 @@ pulls option chains from Yahoo Finance, scores them, commits the results to `fro
 - **IV history:** each update records ATM IV in `state/iv_history.csv` (committed), so the IV Score becomes a
   true percentile after 60 days of history. `state/metadata.json` caches earnings/dividend dates (~daily).
 - **Manual update:** Actions → "Update data and deploy" → Run workflow (tick "force" to update outside the schedule).
+
+## Add or remove a stock
+
+Edit the list in [backend/app/universe.py](backend/app/universe.py). The next update picks it up.
 
 ## Run locally
 

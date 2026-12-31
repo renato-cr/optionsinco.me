@@ -15,7 +15,7 @@ with standard options math and the limits of the free data source. Every thresho
 - Sell when premiums are rich: an **IV Percentile of 30–50 or more** is a recurring entry condition.
 - Stocks carry **earnings, dividend and gap risk** that indexes don't. Earnings dates and ex-dividend
   dates are therefore first-class inputs.
-- Only use **fundamentally strong** companies you'd be happy to own (the Dow 30 is a good universe).
+- Only use **fundamentally strong** companies you'd be happy to own (large, established names are a good start).
   Avoid biotech and pharma for covered calls (binary events such as trial results and approvals).
 - Position sizing: **20% × max loss < 2% of account value**.
 
@@ -118,6 +118,9 @@ IV Score earns nothing at 15 and full points at 45. Spreads score at most 65 whe
 - IC: flat SMA50 slope, price mid-range, low trend strength.
 - A poor chart fit caps the score (CC/CSP: 60 below a 0.30 fit, 69 below 0.45; spreads/IC: 50 below 0.40, 69 below 0.60).
 
+- **New listings** (under 200 days of price history): averages and trend mean little, so chart fit is held at 0.50 or
+  below, the trend shows as "new", and each card carries a warning.
+
 **Card colours:** ≥ 70 green · 55–69 yellow · < 55 red. Up to 5 cards per expiration.
 
 ## 6. Stock-level light (main grid)
@@ -134,7 +137,7 @@ Grid sort order within a strategy column: green → yellow → red, ties broken 
 
 **Cash-secured puts:** a 2%-of-strike target in 30–45 days at 20–30Δ needs fairly high IV.
 Live check 2026-11-25: KO $95 put, 29 DTE, ~27Δ, bid $1.14 = **1.2%** of strike.
-Low-volatility Dow names rarely reach 2%, so the premium component uses a **sliding scale**
+Low-volatility large caps rarely reach 2%, so the premium component uses a **sliding scale**
 (full credit at target, partial credit from ~50% of target) instead of pass/fail. Otherwise most of the
 grid would be red.
 

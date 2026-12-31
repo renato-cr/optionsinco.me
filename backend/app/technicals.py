@@ -4,6 +4,8 @@ import math
 import numpy as np
 import pandas as pd
 
+from . import config
+
 
 def compute(hist: pd.DataFrame, spot: float) -> dict:
     close = hist["Close"].dropna()
@@ -30,7 +32,9 @@ def compute(hist: pd.DataFrame, spot: float) -> dict:
     hv20_series = logret.rolling(20).std().dropna() * math.sqrt(252)
     hv20 = float(hv20_series.iloc[-1]) if len(hv20_series) else None
 
-    if sma50 > sma200 and spot > sma50:
+    if len(close) < config.MIN_CHART_DAYS:
+        trend = "new"  # too little history for the 50/200-day comparison to mean anything
+    elif sma50 > sma200 and spot > sma50:
         trend = "up"
     elif sma50 < sma200 and spot < sma50:
         trend = "down"
@@ -43,7 +47,7 @@ def compute(hist: pd.DataFrame, spot: float) -> dict:
         "sma20": sma20, "sma50": sma50, "sma200": sma200, "slope50": slope50, "rsi": float(rsi),
         "high60": hi60, "low60": lo60, "range_pos": float(min(1, max(0, range_pos))),
         "high52": float(high.max()), "low52": float(low.min()),
-        "hv20": hv20, "hv20_series": hv20_series.tolist(), "trend": trend,
+        "days": len(close), "hv20": hv20, "hv20_series": hv20_series.tolist(), "trend": trend,
     }
 
 
@@ -95,4 +99,8 @@ def technical_fit(strategy: str, spot: float, t: dict) -> tuple[float, str]:
     else:  # ic
         s = 0.4 * lin(abs(slope), 0.05, 0.01) + 0.3 * (1 - 2 * abs(pos - 0.5)) + 0.3 * lin(abs(rsi - 50), 20, 8)
         why = f"50-day slope {slope:+.1%}; {pos:.0%} of 60-day range; RSI {rsi:.0f} (iron condors favour a flat, mid-range stock)"
-    return float(min(1, max(0, s))), why
+    s = float(min(1, max(0, s)))
+    if t["days"] < config.MIN_CHART_DAYS:
+        s = min(s, config.NEW_LISTING_FIT)
+        why = f"Only {t['days']} days of price history, too few to judge the chart; RSI {rsi:.0f}. Score held at neutral or below"
+    return s, why

@@ -28,6 +28,10 @@ SLOT_EVERY_MIN = 120        # then 11:35, 13:35, 15:35 on a regular day (9:35, 1
 LATE_GRACE_MIN = 90         # a late-starting CI run may still fill the last slot up to this long after the close
 MIN_OK_FRACTION = 0.8       # a run counts as done when at least this share of tickers updated; otherwise retried
 
+# --- New listings ------------------------------------------------------------
+MIN_CHART_DAYS = 200        # with less price history the chart score is held at NEW_LISTING_FIT or below
+NEW_LISTING_FIT = 0.5
+
 # --- Liquidity gates (contract is discarded if it fails) -------------------
 MIN_OPEN_INTEREST = 100       # short legs / single options
 MAX_REL_SPREAD = 0.25         # bid-ask as a fraction of mid (short legs / single options)...

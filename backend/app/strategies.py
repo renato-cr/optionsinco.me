@@ -195,6 +195,8 @@ def finalize(card, rule, fits, details, ctx, strategy):
         if xd and ctx["today"] <= xd < exp:
             flags.append({"level": "info", "text": f"Ex-dividend {xd:%b %-d} before expiration (puts already price this in)"})
 
+    if ctx["price_days"] < config.MIN_CHART_DAYS:
+        flags.append({"level": "yellow", "text": f"Recently listed: only {ctx['price_days']} days of price history, so the chart and IV scores are rough"})
     if card["dte"] < config.SHORT_DTE_WARN:
         flags.append({"level": "yellow", "text": f"Short-dated ({card['dte']} DTE): price moves hit harder near expiration"})
     if any(l.get("stale") for l in card["legs"]):
@@ -460,6 +462,7 @@ def evaluate(raw, rf, tech, ivs, iv_fit, iv_detail):
         "ex_dividend_date": d(meta.get("ex_dividend_date")),
         "dividend_per_share": meta.get("dividend_per_share"),
         "iv_fit": iv_fit, "iv_detail": iv_detail, "iv_value": ivs.get("value"),
+        "price_days": tech["days"],
         "tech_fit": {s: technical_fit(s, S, tech) for s in config.STRATEGY_ORDER},
         "quality": {s: quality_fit(meta, s) for s in config.STRATEGY_ORDER},
     }

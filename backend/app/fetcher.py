@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 import pandas as pd
 import yfinance as yf
 
-from . import config, store
+from . import config, store, universe
 
 log = logging.getLogger(__name__)
 
@@ -98,7 +98,7 @@ def fetch_metadata(tk: yf.Ticker, symbol: str) -> dict:
 
 def fetch_ticker(symbol: str) -> dict:
     """Returns spot, 1y daily history, metadata and option chains for expirations in the scan window."""
-    tk = yf.Ticker(symbol)
+    tk = yf.Ticker(universe.yahoo_symbol(symbol))
     hist = _retry(tk.history, period="1y", auto_adjust=False)
     if hist is None or hist.empty:
         raise ValueError(f"no price history for {symbol}")
