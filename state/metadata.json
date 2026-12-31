@@ -53,6 +53,24 @@
    "sector": "Consumer Cyclical"
   }
  },
+ "ANT": {
+  "fetched_at": "2026-12-31T19:17:00+00:00",
+  "payload": {
+   "beta": null,
+   "dividend_per_share": null,
+   "dividend_yield": 0.0,
+   "earnings_date": null,
+   "ex_dividend_date": null,
+   "industry": "Software - Application",
+   "market_cap": 1928004632576,
+   "name": "Anthropic, PBC",
+   "profit_margin": 0.0,
+   "recommendation_mean": 1.46809,
+   "revenue_growth": 11.269,
+   "roe": null,
+   "sector": "Technology"
+  }
+ },
  "AXP": {
   "fetched_at": "2026-12-31T14:38:42+00:00",
   "payload": {
@@ -87,6 +105,24 @@
    "revenue_growth": 0.039,
    "roe": null,
    "sector": "Industrials"
+  }
+ },
+ "BRK.B": {
+  "fetched_at": "2026-12-31T19:17:11+00:00",
+  "payload": {
+   "beta": 0.549,
+   "dividend_per_share": null,
+   "dividend_yield": 0.0,
+   "earnings_date": "2027-03-01",
+   "ex_dividend_date": null,
+   "industry": "Insurance - Diversified",
+   "market_cap": 1246731698176,
+   "name": "Berkshire Hathaway Inc. New",
+   "profit_margin": 0.19497,
+   "recommendation_mean": null,
+   "revenue_growth": 0.112,
+   "roe": 0.10574,
+   "sector": "Financial Services"
   }
  },
  "CAT": {
